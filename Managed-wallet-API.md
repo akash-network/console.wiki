@@ -299,5 +299,4 @@ const closeResponse = await api.delete<CloseDeploymentResponse>(
 ## Related Resources
 
 - [SDL File Format Documentation](https://akash.network/docs/getting-started/stack-definition-language/)
-- [API Key Management](link-to-api-key-docs)
-- [Deployment Management](link-to-deployment-docs)
+- [Deployment Management](https://akash.network/docs/deployments/overview/)
