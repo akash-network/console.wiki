@@ -46,6 +46,8 @@ The script executes the following steps in sequence:
 
 You can do this flow with any language, however in this example we'll be using nodejs.
 
+The full example script can be found [here](https://github.com/akash-network/console/blob/main/apps/api/examples/lease-flow.ts)
+
 ## Common HTTP Headers
 All requests require the following headers:
 ```typescript
