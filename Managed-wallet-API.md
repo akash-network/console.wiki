@@ -25,7 +25,7 @@ The script executes the following steps in sequence:
 
 2. **Deployment Creation**
    - Creates a deployment using the provided SDL file
-   - Uses a default deposit of 5,000,000 uakt
+   - Uses a default deposit of 5$
    - Returns deployment sequence ID (`dseq`) and manifest
 
 3. **Bid Collection**
@@ -38,9 +38,11 @@ The script executes the following steps in sequence:
    - Sends the deployment manifest
    - Includes certificate information for secure communication
 
-5. **Deployment Closure**
+5. **Deposit Deployment**
+   - Deposit in the deployment of 0.5$
+
+6. **Deployment Closure**
    - Closes the deployment after lease creation
-   - Cleans up resources
 
 ## API Endpoints and Code Samples
 
@@ -119,7 +121,7 @@ const deployResponse = await api.post<CreateDeploymentResponse>(
   {
     data: {
       sdl: yml,
-      deposit: 5000000
+      deposit: 5
     }
   } as CreateDeploymentRequest,
   {
@@ -274,7 +276,40 @@ const leaseResponse = await api.post<CreateLeaseResponse>(
 );
 ```
 
-### 5. Close Deployment
+### 5. Deposit Deployment
+
+```typescript
+// Request Type
+interface DepositDeploymentRequest {
+  data: {
+    deposit: number;
+    dseq: string;
+  }
+}
+
+// Response Type
+interface DepositDeploymentResponse {
+  data: CreateLeaseResponse
+}
+
+// API Call
+const depositResponse = await api.delete<DepositDeploymentResponse>(
+  `/v1/deposit-deployment`,
+  {
+    data: {
+      dseq,
+      deposit: 0.5
+    }    
+  } as DepositDeploymentRequest,
+  {
+    headers: {
+      "x-api-key": apiKey
+    }
+  }
+);
+```
+
+### 6. Close Deployment
 
 ```typescript
 // Response Type
