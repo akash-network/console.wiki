@@ -101,7 +101,7 @@ const certResponse = await api.post<CertificateResponse>(
 interface CreateDeploymentRequest {
   data: {
     sdl: string;     // SDL file content
-    deposit: number; // Amount in dollars fraction (1000000 = 1$) with minimum 5$
+    deposit: number; // Amount in dollars with minimum 5$
   }
 }
 
