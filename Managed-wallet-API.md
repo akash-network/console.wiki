@@ -17,6 +17,8 @@ This guide demonstrates how to create and manage a deployment with a lease using
 
 ## Script Workflow
 
+The full example script can be found [here](https://github.com/akash-network/console/blob/main/apps/api/examples/lease-flow.ts)
+
 The script executes the following steps in sequence:
 
 1. **Certificate Creation**
@@ -47,8 +49,6 @@ The script executes the following steps in sequence:
 ## API Endpoints and Code Samples
 
 You can do this flow with any language, however in this example we'll be using nodejs.
-
-The full example script can be found [here](https://github.com/akash-network/console/blob/main/apps/api/examples/lease-flow.ts)
 
 ## Common HTTP Headers
 All requests require the following headers:
